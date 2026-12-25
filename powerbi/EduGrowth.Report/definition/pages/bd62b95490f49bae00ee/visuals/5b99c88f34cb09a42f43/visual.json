@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "5b99c88f34cb09a42f43",
+  "position": {
+    "x": 856,
+    "y": 216,
+    "width": 406,
+    "height": 215,
+    "z": 277336,
+    "tabOrder": 277336
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Assumed spend"
+                }
+              },
+              "queryRef": "Journey.Assumed spend",
+              "nativeQueryRef": "Assumed spend"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

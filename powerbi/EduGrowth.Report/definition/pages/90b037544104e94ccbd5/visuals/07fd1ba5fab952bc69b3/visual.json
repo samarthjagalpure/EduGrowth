@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "07fd1ba5fab952bc69b3",
+  "position": {
+    "x": 16,
+    "y": 484,
+    "width": 1248,
+    "height": 224,
+    "z": 619536,
+    "tabOrder": 619536
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Education"
+                    }
+                  },
+                  "Property": "specialization"
+                }
+              },
+              "queryRef": "Education.specialization",
+              "nativeQueryRef": "specialization"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Education"
+                    }
+                  },
+                  "Property": "Prospects"
+                }
+              },
+              "queryRef": "Education.Prospects",
+              "nativeQueryRef": "Prospects"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Education"
+                    }
+                  },
+                  "Property": "Converted prospects"
+                }
+              },
+              "queryRef": "Education.Converted prospects",
+              "nativeQueryRef": "Converted prospects"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Education"
+                    }
+                  },
+                  "Property": "Education rate"
+                }
+              },
+              "queryRef": "Education.Education rate",
+              "nativeQueryRef": "Education rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Education"
+                    }
+                  },
+                  "Property": "Avg visits"
+                }
+              },
+              "queryRef": "Education.Avg visits",
+              "nativeQueryRef": "Avg visits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Education"
+                    }
+                  },
+                  "Property": "Avg pages"
+                }
+              },
+              "queryRef": "Education.Avg pages",
+              "nativeQueryRef": "Avg pages"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Specializations  ·  compare sample sizes before ranking'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#153746'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

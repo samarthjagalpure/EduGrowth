@@ -1,0 +1,31 @@
+name: Verify analysis
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local-ci-only
+          MYSQL_DATABASE: edugrowth
+          MYSQL_USER: runner
+          MYSQL_PASSWORD: local-ci-only
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python build.py && python powerbi/generate.py
+      - run: python -m unittest discover -s tests -v
+      - run: python mysql_load.py
+        env:
+          EG_HOST: 127.0.0.1
+          EG_USER: runner
+          EG_PASSWORD: local-ci-only
+      - run: python -m playwright install --with-deps chromium && python tests/browser_check.py

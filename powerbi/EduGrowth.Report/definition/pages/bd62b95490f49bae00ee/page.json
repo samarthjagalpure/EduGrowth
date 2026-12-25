@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "bd62b95490f49bae00ee",
+  "displayName": "06   Fee simulation • illustrative assumptions only",
+  "width": 1280,
+  "height": 720,
+  "displayOption": "FitToPage"
+}

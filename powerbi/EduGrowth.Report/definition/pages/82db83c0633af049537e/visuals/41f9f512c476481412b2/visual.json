@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "41f9f512c476481412b2",
+  "position": {
+    "x": 16,
+    "y": 484,
+    "width": 1248,
+    "height": 224,
+    "z": 619536,
+    "tabOrder": 619536
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "cycle"
+                }
+              },
+              "queryRef": "Journey.cycle",
+              "nativeQueryRef": "cycle"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Registered"
+                }
+              },
+              "queryRef": "Journey.Registered",
+              "nativeQueryRef": "Registered"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Demo rate"
+                }
+              },
+              "queryRef": "Journey.Demo rate",
+              "nativeQueryRef": "Demo rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Calls per enquiry"
+                }
+              },
+              "queryRef": "Journey.Calls per enquiry",
+              "nativeQueryRef": "Calls per enquiry"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Day 10 wins"
+                }
+              },
+              "queryRef": "Journey.Day 10 wins",
+              "nativeQueryRef": "Day 10 wins"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Day 10 rate"
+                }
+              },
+              "queryRef": "Journey.Day 10 rate",
+              "nativeQueryRef": "Day 10 rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Journey rate"
+                }
+              },
+              "queryRef": "Journey.Journey rate",
+              "nativeQueryRef": "Journey rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Cycle rank"
+                }
+              },
+              "queryRef": "Journey.Cycle rank",
+              "nativeQueryRef": "Cycle rank"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Batch comparison  ·  cycle and assignment date vary together'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#153746'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

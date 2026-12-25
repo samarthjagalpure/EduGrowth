@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "74ef87aee983abe5d7a1",
+  "position": {
+    "x": 16,
+    "y": 484,
+    "width": 1248,
+    "height": 224,
+    "z": 619536,
+    "tabOrder": 619536
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "day"
+                }
+              },
+              "queryRef": "Calendar.day",
+              "nativeQueryRef": "day"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CallLog"
+                    }
+                  },
+                  "Property": "Calls"
+                }
+              },
+              "queryRef": "CallLog.Calls",
+              "nativeQueryRef": "Calls"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CallLog"
+                    }
+                  },
+                  "Property": "Repeats"
+                }
+              },
+              "queryRef": "CallLog.Repeats",
+              "nativeQueryRef": "Repeats"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Call success"
+                }
+              },
+              "queryRef": "Journey.Call success",
+              "nativeQueryRef": "Call success"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CallLog"
+                    }
+                  },
+                  "Property": "Distinct call success"
+                }
+              },
+              "queryRef": "CallLog.Distinct call success",
+              "nativeQueryRef": "Distinct call success"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Journey"
+                    }
+                  },
+                  "Property": "Mean gap days"
+                }
+              },
+              "queryRef": "Journey.Mean gap days",
+              "nativeQueryRef": "Mean gap days"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Daily totals  ·  distinct success excludes exact repeated rows'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#153746'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

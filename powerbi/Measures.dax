@@ -1,0 +1,128 @@
+// Journey
+Calls per enquiry = DIVIDE([Calls],[Registered])
+
+// Journey
+Target rate = SELECTEDVALUE('Target'[Percent],25)/100
+
+// Journey
+Assumed spend = SELECTEDVALUE('Budget'[Spend],200000)
+
+// Journey
+Day 10 wins = SUM(Journey[early])
+
+// Journey
+Day 10 rate = DIVIDE([Day 10 wins],[Registered])
+
+// Journey
+Loss to awareness = [Attempted]-[Aware]
+
+// Journey
+Cycle rank = RANKX(ALLSELECTED(Journey[cycle]),[Day 10 rate],,DESC,Dense)
+
+// Journey
+Registered = COUNTROWS(Journey)
+
+// Journey
+Admissions = SUM(Journey[conversion])
+
+// Journey
+Attempted = SUM(Journey[lead])
+
+// Journey
+Aware = SUM(Journey[awareness])
+
+// Journey
+Considering = SUM(Journey[consideration])
+
+// Journey
+Viewers = SUM(Journey[demo])
+
+// Journey
+Reached = SUM(Journey[contacted])
+
+// Journey
+Journey rate = DIVIDE([Admissions],[Registered])
+
+// Journey
+Call success = DIVIDE(SUM(CallLog[success]),[Calls])
+
+// Journey
+Demo rate = DIVIDE([Viewers],[Registered])
+
+// Journey
+First loss = DIVIDE([Attempted]-[Aware],[Attempted])
+
+// Journey
+Second loss = DIVIDE([Aware]-[Considering],[Aware])
+
+// Journey
+Final loss = DIVIDE([Considering]-[Admissions],[Considering])
+
+// Journey
+Mean gap days = AVERAGE(CallLog[gap_days])
+
+// Journey
+Days to convert = AVERAGE(Journey[conversion_days])
+
+// Journey
+First attempt days = AVERAGE(Journey[response_days])
+
+// Journey
+Watch rate = AVERAGE(Journey[watch_pct])/100
+
+// Journey
+Rejections = CALCULATE([Registered],Journey[outcome]="Rejected")
+
+// Journey
+Scenario admissions = ROUND([Registered]*[Target rate],0)
+
+// Journey
+Average fee = SELECTEDVALUE('Fee'[Rupees],25000)
+
+// Journey
+Baseline gross = [Admissions]*[Average fee]
+
+// Journey
+Scenario gross = [Scenario admissions]*[Average fee]
+
+// Journey
+Gross change = [Scenario gross]-[Baseline gross]
+
+// Journey
+Scenario CAC = DIVIDE([Assumed spend],[Scenario admissions])
+
+// Education
+Scored prospects = COUNT(Education[score])
+
+// Education
+Activity coverage = DIVIDE([Scored prospects],[Prospects])
+
+// Education
+Prospects = COUNTROWS(Education)
+
+// Education
+Converted prospects = SUM(Education[converted])
+
+// Education
+Education rate = DIVIDE([Converted prospects],[Prospects])
+
+// Education
+Avg visits = AVERAGE(Education[visits])
+
+// Education
+Avg seconds = AVERAGE(Education[seconds])
+
+// Education
+Avg pages = AVERAGE(Education[pages])
+
+// Education
+Mean score = AVERAGE(Education[score])
+
+// CallLog
+Calls = COUNTROWS(CallLog)
+
+// CallLog
+Repeats = SUM(CallLog[repeat_flag])
+
+// CallLog
+Distinct call success = CALCULATE([Call success],CallLog[repeat_flag]=0)

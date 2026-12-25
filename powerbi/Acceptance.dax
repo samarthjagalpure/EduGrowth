@@ -1,0 +1,31 @@
+// Run in DAX query view after refreshing the project.
+// Results should match the calculated checks in the project guide.
+EVALUATE
+ROW(
+    "Registered", [Registered],
+    "Reached", [Reached],
+    "Admissions", [Admissions],
+    "Day10", [Day 10 wins],
+    "Rejects", [Rejections],
+    "Calls", [Calls],
+    "Repeat rows", [Repeats],
+    "Prospects", [Prospects],
+    "Converted", [Converted prospects],
+    "Scored", [Scored prospects],
+    "Scenario gross change", [Gross change]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    Journey[cycle],
+    "Enquiries", [Registered], "Day10", [Day 10 wins],
+    "Admissions", [Admissions], "Calls", [Calls], "Demo share", [Demo rate]
+)
+ORDER BY Journey[cycle]
+
+EVALUATE
+CALCULATETABLE(
+    ROW("Expected admissions", [Scenario admissions], "Gross change", [Gross change]),
+    'Target'[Percent] = 30,
+    'Fee'[Rupees] = 25000
+)

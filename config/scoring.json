@@ -1,0 +1,6 @@
+{
+  "caps": {"visits": 5, "seconds": 900, "pages": 4},
+  "weights": {"Balanced": [30,40,30], "Equal": [33,34,33], "Time focused": [25,50,25]},
+  "thresholds": [25,50,75],
+  "seed": 2026
+}

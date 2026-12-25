@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>EduGrowth • Admissions analytics</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #152f39;
+      font:
+        15px/1.5 Arial,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 230px;
+      background: #112e35;
+      color: white;
+      padding: 34px 18px;
+    }
+    b.logo {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      font-size: 23px;
+      letter-spacing: -1px;
+      margin: 0 7px 43px;
+    }
+    .icon {
+      display: inline-flex;
+      align-items: end;
+      gap: 3px;
+      height: 24px;
+      transform: skew(-15deg);
+    }
+    i {
+      width: 6px;
+      height: 12px;
+      background: #9ee5c5;
+      border-radius: 1px;
+    }
+    i + i {
+      height: 18px;
+    }
+    i + i + i {
+      height: 24px;
+    }
+    .label,
+    small {
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .label {
+      margin: 24px 11px 8px;
+      color: #98b7b9;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      cursor: pointer;
+    }
+    button {
+      background: none;
+      border: 0;
+      color: inherit;
+    }
+    nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 4px 0;
+      color: #d2e2e2;
+    }
+    nav button span {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-right: 11px;
+    }
+    nav button:hover {
+      background: #22484f;
+    }
+    nav button[aria-current="true"] {
+      background: #b5efd5;
+      color: #123832;
+      font-weight: 700;
+    }
+    main {
+      margin-left: 230px;
+      padding: 32px 4vw;
+      max-width: 1600px;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    small {
+      color: #167263;
+    }
+    h1 {
+      margin: 6px 0 4px;
+      font-size: clamp(27px, 3vw, 39px);
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+    }
+    p {
+      color: #546976;
+      margin: 6px 0 16px;
+      font-size: 14px;
+    }
+    select,
+    .btn {
+      background: white;
+      border: 1px solid #ccd8dd;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #25444b;
+      font-size: 14px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    select {
+      margin-left: 7px;
+      max-width: 240px;
+    }
+    .grid,
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .panel,
+    article {
+      border: 1px solid #dfe6e9;
+      background: #fff;
+      border-radius: 15px;
+      padding: 22px;
+      min-width: 0;
+      overflow: auto;
+    }
+    article {
+      padding: 17px;
+    }
+    article strong {
+      display: block;
+      font-size: clamp(22px, 2.3vw, 34px);
+      letter-spacing: -1px;
+    }
+    article span,
+    .muted {
+      color: #58707c;
+      font-size: 13px;
+    }
+    article:first-child {
+      background: #15594f;
+      color: white;
+    }
+    article:first-child span {
+      color: #cef1e4;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      margin: 0 0 7px;
+    }
+    .bar {
+      margin: 15px 0;
+      font-size: 13px;
+    }
+    .bar b {
+      font-weight: 650;
+    }
+    .track {
+      height: 10px;
+      border-radius: 4px;
+      background: #eef3f4;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      background: #198773;
+      border-radius: 4px;
+    }
+    .violet .fill {
+      background: #7366b8;
+    }
+    .violet small {
+      color: #6c5ab2;
+    }
+    .violet article:first-child {
+      background: #514990;
+    }
+    .violet article:first-child span {
+      color: #eeeaff;
+    }
+    .note {
+      margin: 16px 0;
+      background: #e1f3e9;
+      padding: 15px 19px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #185143;
+    }
+    .violet .note {
+      background: #eae8fa;
+      color: #463e7d;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+    td,
+    th {
+      text-align: right;
+      border-bottom: 1px solid #e8edf0;
+      padding: 10px 6px;
+    }
+    th {
+      color: #657883;
+      font-size: 12px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr:last-child td {
+      border: 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    input[type="range"] {
+      display: block;
+      width: 100%;
+      accent-color: #198773;
+      margin: 10px 0 22px;
+    }
+    output {
+      float: right;
+      font-weight: 700;
+    }
+    details {
+      margin: 20px 0;
+    }
+    @media (max-width: 1050px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      aside {
+        width: 193px;
+        padding: 24px 9px;
+      }
+      main {
+        margin-left: 193px;
+        padding: 24px;
+      }
+    }
+    @media (max-width: 800px) {
+      aside {
+        position: static;
+        width: auto;
+        padding: 13px;
+      }
+      nav {
+        display: flex;
+        overflow: auto;
+        gap: 4px;
+      }
+      nav button {
+        white-space: nowrap;
+        width: auto;
+      }
+      b.logo {
+        margin: 0 8px 10px;
+      }
+      .label {
+        display: none;
+      }
+      main {
+        margin: 0;
+        padding: 18px;
+      }
+      .grid {
+        grid-template-columns: 100%;
+      }
+      .panel {
+        padding: 16px;
+      }
+      article {
+        padding: 12px;
+      }
+      select {
+        max-width: 178px;
+      }
+    }
+    .bar:hover .fill {
+      filter: brightness(0.8);
+    }
+    .panel + .panel {
+      margin-top: 16px;
+    }
+    aside {
+      overflow-y: auto;
+    }
+    @media print {
+      aside,
+      button {
+        display: none;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+      }
+      .panel {
+        break-inside: avoid;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <aside>
+    <b class="logo"
+      ><span class="icon"><i></i><i></i><i></i></span>EduGrowth</b
+    >
+    <nav></nav>
+  </aside>
+  <main>
+    <header>
+      <small id="tag"></small
+      ><button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </header>
+    <h1></h1>
+    <p id="desc"></p>
+    <div class="row" id="controls"></div>
+    <div id="view"></div>
+    <details class="panel">
+      <summary>Data quality &amp; counting rules</summary>
+      <div id="qa"></div>
+    </details>
+  </main>
+  <script>
+    const D = EDUGROWTH_SNAPSHOT,
+      $ = (s) => document.querySelector(s),
+      fmt = (n) => n.toLocaleString("en-IN"),
+      pct = (x, n) => (n ? ((100 * x) / n).toFixed(2) + "%" : "—"),
+      avg = (x, n) => (n ? (x / n).toFixed(2) : "—"),
+      esc = (x) =>
+        String(x)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;"),
+      sum = (a, k) => a.reduce((v, r) => v + (r[k] || 0), 0);
+    const names = [
+        "Overview",
+        "Marketing",
+        "Engagement score",
+        "Sales funnel",
+        "Team & demos",
+        "Revenue simulator",
+      ],
+      titles = [
+        "Admissions overview",
+        "Where enquiries come from",
+        "Website engagement",
+        "Where leads leave",
+        "Calls and demo engagement",
+        "Revenue scenarios",
+      ],
+      intro = [
+        "Sales Journey and X Education track separate groups of prospects.",
+        "Enquiries and conversions by channel, occupation and course interest.",
+        "Conversion rates by website activity.",
+        "Follow distinct leads from assignment through conversion.",
+        "Call volume, response time and demo attendance.",
+        "Projected fees use the selected assumptions. No payments are recorded.",
+      ];
+    const group = (a, k) => {
+      let o = new Map();
+      for (let r of a) {
+        let v = r[k];
+        if (!o.has(v)) o.set(v, { key: v });
+        let b = o.get(v);
+        for (let j in r)
+          if (typeof r[j] == "number" && j !== k) b[j] = (b[j] || 0) + r[j];
+      }
+      return [...o.values()].sort((a, b) => b.n - a.n);
+    };
+    const boxes = (a) =>
+        "<div class=cards>" +
+        a
+          .map(
+            ([x, y]) =>
+              "<article><span>" +
+              x +
+              "</span><strong>" +
+              y +
+              "</strong></article>",
+          )
+          .join("") +
+        "</div>",
+      panel = (title, desc, h) =>
+        "<section class=panel><h2>" +
+        title +
+        "</h2><p>" +
+        desc +
+        "</p>" +
+        h +
+        "</section>",
+      grid = (...s) => "<div class=grid>" + s.join("") + "</div>",
+      note = (s) => "<div class=note>" + s + "</div>",
+      table = (h, rows) =>
+        "<table><thead><tr>" +
+        h.map((x) => "<th>" + x + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (row) =>
+              "<tr>" +
+              row.map((x) => "<td>" + esc(x) + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table>";
+    function bars(a) {
+      let mx = Math.max(...a.map((x) => x[1]), 1);
+      return (
+        a
+          .map(
+            ([x, v, s]) =>
+              '<div class=bar title="' +
+              esc(x) +
+              " · " +
+              esc(s ?? fmt(v)) +
+              '"><div class=row><span>' +
+              esc(x) +
+              "</span><b>" +
+              esc(s ?? fmt(v)) +
+              '</b></div><div class=track><div class=fill style="width:' +
+              (100 * v) / mx +
+              '%"></div></div></div>',
+          )
+          .join("") || "No matching records"
+      );
+    }
+    let page = 0,
+      src = "",
+      base = 0;
+    function go(i) {
+      page = i;
+      src = "";
+      document
+        .querySelectorAll("nav button")
+        .forEach((x, j) => x.setAttribute("aria-current", i == j));
+      $("main").className = i == 1 || i == 2 ? "violet" : "";
+      $("#tag").textContent = [
+        "01   /   Admissions",
+        "02   /   X Education",
+        "03   /   X Education",
+        "04   /   Sales Journey",
+        "05   /   Sales Journey",
+        "06   /   What-if analysis",
+      ][i];
+      $("h1").textContent = titles[i];
+      $("#desc").textContent = intro[i];
+      $("#controls").innerHTML = "";
+      if (i > 0 && i < 5) {
+        let a = i < 3 ? D.marketing : D.lead_gen_source,
+          k = i < 3 ? "source" : "lead_gen_source";
+        $("#controls").innerHTML =
+          '<label>Channel<select id=source><option value="">All channels</option>' +
+          group(a, k)
+            .map((r) => "<option>" + esc(r.key) + "</option>")
+            .join("") +
+          '</select></label><button class=btn onclick="go(page)">Reset filter</button>';
+        $("#source").onchange = (e) => {
+          src = e.target.value;
+          draw();
+        };
+      }
+      draw();
+      window.scrollTo(0, 0);
+    }
+    $("nav").innerHTML = names
+      .map(
+        (n, i) =>
+          (({
+            0: "<div class=label>Explore</div>",
+            1: "<div class=label>X Education</div>",
+            3: "<div class=label>Sales Journey</div>",
+            5: "<div class=label>Planning</div>",
+          })[i] || "") +
+          '<button onclick="go(' +
+          i +
+          ')"><span>0' +
+          (i + 1) +
+          "</span>" +
+          n +
+          "</button>",
+      )
+      .join("");
+    $("#qa").innerHTML =
+      "<p>Checks cover all channels. Call totals include identical records. Rejection reasons apply only at the exit stage.</p>" +
+      table(
+        ["Check", "Flagged", "Examined", "Treatment"],
+        D.checks.map((r) => [r.check_name, r.flagged, r.examined, r.action]),
+      );
+    function interval(k, n) {
+      if (!n) return "—";
+      let z = 1.96,
+        p = k / n,
+        d = 1 + (z * z) / n,
+        mid = (p + (z * z) / (2 * n)) / d,
+        span = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+      return [mid - span, mid + span]
+        .map((x) => (100 * Math.max(x, 0)).toFixed(1) + "%")
+        .join(" – ");
+    }
+    function draw() {
+      let f = (k) => D[k].filter((r) => !src || r.lead_gen_source == src),
+        edu = (k) => D[k].filter((r) => !src || r.source == src),
+        m = edu("marketing"),
+        s = f("lead_gen_source"),
+        S = (k) => sum(s, k),
+        M = (k) => sum(m, k),
+        n = S("n"),
+        w = S("conversion"),
+        N = M("n"),
+        W = M("converted"),
+        h = "",
+        breakdown = (a, k, v) =>
+          table(
+            ["Group", "Leads", "Won", "Rate"],
+            group(a, k).map((r) => [r.key, r.n, r[v], pct(r[v], r.n)]),
+          );
+      if (page == 0)
+        h =
+          boxes([
+            ["Sales Journey leads", fmt(n)],
+            ["Journey conversion", pct(w, n)],
+            ["X Education leads", fmt(N)],
+            ["Education conversion", pct(W, N)],
+          ]) +
+          grid(
+            panel(
+              "Sales Journey",
+              "Recorded conversions by channel · " + w + " total",
+              bars(
+                group(s, "lead_gen_source")
+                  .sort((a, b) => b.conversion - a.conversion)
+                  .map((r) => [
+                    r.key.replaceAll("_", " "),
+                    r.conversion,
+                    r.conversion +
+                      " of " +
+                      r.n +
+                      " · " +
+                      pct(r.conversion, r.n),
+                  ]),
+              ),
+            ),
+            "<div class=violet>" +
+              panel(
+                "X Education",
+                "Prospects by source · five largest · " +
+                  fmt(W) +
+                  " total conversions",
+                bars(
+                  group(m, "source")
+                    .slice(0, 5)
+                    .map((r) => [
+                      r.key,
+                      r.n,
+                      fmt(r.n) + " · " + pct(r.converted, r.n),
+                    ]),
+                ),
+              ) +
+              "</div>",
+          ) +
+          note(
+            "<b>Most conversions</b> &nbsp; " +
+              group(s, "lead_gen_source")
+                .sort((a, b) => b.conversion - a.conversion)
+                .slice(0, 2)
+                .map(
+                  (r) =>
+                    esc(r.key.replaceAll("_", " ")) +
+                    " · " +
+                    r.conversion +
+                    " of " +
+                    r.n,
+                )
+                .join(" &nbsp; / &nbsp; ") +
+              ". Campaign costs are unavailable.",
+          ) +
+          panel(
+            "Sales Journey · channel uncertainty",
+            "95% Wilson intervals. Overall channel test χ²(" +
+              D.stats.df +
+              ") = " +
+              D.stats.chi.toFixed(2) +
+              ", p = " +
+              D.stats.p.toFixed(3) +
+              ". " +
+              (D.stats.p >= 0.05
+                ? "The differences are inconclusive at 5%."
+                : "Association warrants investigation.") +
+              " No causal claim.",
+            table(
+              ["Channel", "Leads", "Conversion", "95% interval"],
+              group(s, "lead_gen_source").map((r) => [
+                r.key.replaceAll("_", " "),
+                r.n,
+                pct(r.conversion, r.n),
+                interval(r.conversion, r.n),
+              ]),
+            ),
+          ) +
+          grid(
+            panel(
+              "Journey by city",
+              "All registered leads",
+              breakdown(f("current_city"), "current_city", "conversion"),
+            ),
+            panel(
+              "Journey by age",
+              "Registered leads by age group",
+              breakdown(f("age_band"), "age_band", "conversion"),
+            ),
+          );
+      if (page == 1 || page == 2) {
+        h = boxes([
+          ["Leads", fmt(N)],
+          ["Conversions", fmt(W)],
+          ["Conversion rate", pct(W, N)],
+          ["Mean visits", avg(M("visits"), M("visits_n"))],
+        ]);
+        if (page == 1)
+          h +=
+            grid(
+              panel(
+                "Occupation",
+                "Unknown includes blank or unset values",
+                breakdown(edu("occupation"), "occupation", "converted"),
+              ),
+              panel(
+                "Specialization",
+                "Top six stated interests · " +
+                  fmt(
+                    sum(
+                      edu("specialization").filter(
+                        (x) => x.specialization === "Unknown",
+                      ),
+                      "n",
+                    ),
+                  ) +
+                  " unspecified",
+                bars(
+                  group(
+                    edu("specialization").filter(
+                      (x) => x.specialization !== "Unknown",
+                    ),
+                    "specialization",
+                  )
+                    .slice(0, 6)
+                    .map((r) => [r.key, r.n]),
+                ),
+              ),
+            ) +
+            panel(
+              "Channel performance",
+              "Small groups can produce extreme rates. Check volumes first.",
+              breakdown(m, "source", "converted"),
+            );
+        else {
+          let order = [
+              "Hot",
+              "Warm",
+              "Cold",
+              "Low",
+              "No web activity",
+              "Unscored",
+            ],
+            a = group(m, "tier").sort(
+              (a, b) => order.indexOf(a.key) - order.indexOf(b.key),
+            );
+          h +=
+            grid(
+              panel(
+                "Observed conversion",
+                "Bar length is relative to the highest group rate.",
+                bars(
+                  a.map((r) => [
+                    r.key,
+                    r.converted / r.n,
+                    pct(r.converted, r.n) + " · " + fmt(r.n) + " leads",
+                  ]),
+                ),
+              ),
+              panel(
+                "How scoring works",
+                "Up to 100 points. Each component increases linearly to its cap.",
+                table(
+                  ["Activity", "Cap", "Points"],
+                  [
+                    [
+                      "Visits",
+                      D.rules.caps.visits,
+                      D.rules.weights.Balanced[0],
+                    ],
+                    [
+                      "Time on site",
+                      D.rules.caps.seconds + " sec",
+                      D.rules.weights.Balanced[1],
+                    ],
+                    [
+                      "Pages per visit",
+                      D.rules.caps.pages,
+                      D.rules.weights.Balanced[2],
+                    ],
+                  ],
+                ) +
+                  `<p>Hot ≥${D.rules.thresholds[2]} · Warm ≥${D.rules.thresholds[1]} · Cold ≥${D.rules.thresholds[0]} · Low below ${D.rules.thresholds[0]}. Missing inputs remain unscored.</p>`,
+              ),
+            ) +
+            note(
+              "Zero recorded activity is separate from low activity. Missing inputs stay unscored. Activity timestamps are unavailable, so the bands do not predict purchase intent.",
+            ) +
+            panel(
+              "Band details",
+              "Observed outcomes are excluded from score inputs.",
+              table(
+                ["Band", "Leads", "Won", "Rate"],
+                a.map((r) => [r.key, r.n, r.converted, pct(r.converted, r.n)]),
+              ),
+            ) +
+            note(
+              "Retrospective test · Weights are visits / seconds / pages. Each strategy ranks the same held-out leads with recorded activity. Ranking within a channel requires at least 50 eligible records.",
+            ) +
+            panel(
+              "Top 20% · held-out sample",
+              "Capture is the share of conversions in the selected group. Lift compares its conversion rate to all eligible holdout prospects in the same selection.",
+              D.ranks.some(
+                (r) => r.sample == "Holdout" && r.source == (src || "All"),
+              )
+                ? table(
+                    [
+                      "Strategy",
+                      "Eligible",
+                      "Won / selected",
+                      "Rate",
+                      "Capture",
+                      "Lift",
+                    ],
+                    D.ranks
+                      .filter(
+                        (r) =>
+                          r.sample == "Holdout" && r.source == (src || "All"),
+                      )
+                      .map((r) => [
+                        r.method + " · " + D.rules.weights[r.method].join("/"),
+                        r.n,
+                        r.captured + " / " + r.selected,
+                        pct(r.captured, r.selected),
+                        pct(r.captured, r.wins),
+                        r.lift == null ? "—" : r.lift.toFixed(2) + "×",
+                      ]),
+                  )
+                : "Insufficient observations for this channel.",
+            ) + (src ? "" : panel(
+              "How stable is the ranking?",
+              "300 overlapping samples of 1,382 active prospects. Each method selects 277. These are retrospective comparisons.",
+              table(["Strategy","Mean conversion","Splits beating balanced"],
+                D.stability.map((r) => [r.strategy,pct(r.mean_rate,1),r.strategy==="Balanced"?"Reference":r.higher_than_balanced+" / "+r.splits])),
+            ));
+        }
+      }
+      if (page == 3) {
+        let stages = [
+          ["Registered", n],
+          ["Call recorded", S("lead")],
+          ["Awareness", S("awareness")],
+          ["Consideration", S("consideration")],
+          ["Converted", w],
+        ];
+        h =
+          boxes([
+            ["Registered", n],
+            ["No calls", n - S("lead")],
+            ["Converted", w],
+            ["Conversion", pct(w, n)],
+          ]) +
+          grid(
+            panel(
+              "Stage reach",
+              "Distinct leads · share of registrations",
+              bars(stages.map(([k, x]) => [k, x, x + " · " + pct(x, n)])),
+            ),
+            panel(
+              "Loss between stages",
+              "Share of the preceding stage",
+              table(
+                ["Transition", "Lost", "Loss rate"],
+                stages
+                  .slice(1)
+                  .map(([k, x], i) => [
+                    stages[i][0] + " → " + k,
+                    stages[i][1] - x,
+                    pct(stages[i][1] - x, stages[i][1]),
+                  ]),
+              ),
+            ),
+          ) +
+          grid(
+            panel(
+              "Recorded rejection reasons",
+              "Equivalent affordability labels combined",
+              bars(group(f("reason"), "reason").map((r) => [r.key, r.n])),
+            ),
+            panel(
+              "Outcomes",
+              "No interaction is kept separate from rejection.",
+              bars(group(f("outcome"), "outcome").map((r) => [r.key, r.n])),
+            ),
+          );
+      }
+      if (page == 4)
+        h =
+          boxes([
+            ["Call records", fmt(S("calls"))],
+            ["Successful calls", pct(S("successful"), S("calls"))],
+            ["Mean gap · days", avg(S("gap_sum"), S("gap_n"))],
+            ["Mean watch", S("watch_pct_n") ? avg(S("watch_pct"), S("watch_pct_n")) + "%" : "—"],
+          ]) +
+          grid(
+            panel(
+              "Demo engagement",
+              "Review excludes out-of-range values from mean watch.",
+              breakdown(f("engagement"), "engagement", "conversion"),
+            ),
+            panel(
+              "Follow-up patterns",
+              "Call volumes include repeats. Association alone cannot establish cause.",
+              breakdown(f("call_band"), "call_band", "conversion"),
+            ),
+          ) +
+          boxes([
+            [
+              "First attempt · days",
+              avg(S("response_days"), S("response_days_n")),
+            ],
+            ["To conversion · days", avg(S("conversion_days"), w)],
+            ["Demo viewers", S("demo")],
+            ["Reached leads", S("contacted")],
+          ]) +
+          grid(
+            panel(
+              "Demo language",
+              "Leads with a demo record",
+              breakdown(f("language"), "language", "conversion"),
+            ),
+            panel(
+              "Assignment cycle",
+              "Grouped by sales batch",
+              breakdown(f("cycle"), "cycle", "conversion"),
+            ),
+          ) +
+          panel(
+            "Sales cycles · equal follow-up window",
+            "Day 10 counts conversions within ten elapsed days of assignment. Volumes include leads without calls.",
+            table(
+              [
+                "Cycle",
+                "Assigned",
+                "Demo rate",
+                "Calls per lead",
+                "Reached",
+                "Won by day 10",
+                "Day 10 rate",
+                "Full rate",
+              ],
+              group(f("cycle"), "cycle")
+                .sort((a, b) => a.key - b.key)
+                .map((r) => [
+                  r.key,
+                  r.n,
+                  pct(r.demo,r.n),
+                  avg(r.calls,r.n),
+                  pct(r.contacted,r.n),
+                  r.early,
+                  pct(r.early, r.n),
+                  pct(r.conversion, r.n),
+                ]),
+            ),
+          ) +
+          note(
+            "Each cycle began on a different date. Compare channel mix, demo attendance and call volume before attributing performance to a team. Calls include the full observation period.",
+          ) +
+          note(
+            "Repeated rows · " +
+              S("repeat_count") +
+              " of " +
+              S("calls") +
+              " records match an earlier call exactly. Success changes from " +
+              pct(S("successful"), S("calls")) +
+              " to " +
+              pct(S("kept_success"), S("calls") - S("repeat_count")) +
+              " if duplicates are removed. Separate calls may share a date.",
+          ) +
+          panel(
+            "Junior sales managers",
+            "Workload varies by lead mix. Response is mean days to first attempt.",
+            table(
+              ["Manager", "Assigned", "Calls", "Response", "Won", "Rate"],
+              group(f("jnr_sm_id"), "jnr_sm_id").map((r) => [
+                r.key,
+                r.n,
+                r.calls,
+                avg(r.response_days, r.response_days_n),
+                r.conversion,
+                pct(r.conversion, r.n),
+              ]),
+            ),
+          );
+      if (page == 5) {
+        h =
+          "<label>Baseline<select id=base><option>Sales Journey</option><option>X Education</option></select></label><button class=btn id=resetAssumptions>Reset assumptions</button><div id=results aria-live=polite></div>" +
+          grid(
+            panel(
+              "Assumptions",
+              "The population is fixed to the selected cohort.",
+              [
+                ["target", "Target conversion %", 0, 100, 1, 25],
+                ["fee", "Average course fee", 0, 100000, 500, 25000],
+                ["cost", "Total acquisition spend", 0, 5000000, 10000, 200000],
+                ["ad", "Ad spend within total", 0, 500000, 5000, 100000],
+                ["share", "Ad-attributed revenue %", 0, 100, 1, 50],
+              ]
+                .map(
+                  ([id, label, min, max, step, val]) =>
+                    "<label>" +
+                    label +
+                    "<output id=o" +
+                    id +
+                    "></output><input id=" +
+                    id +
+                    " type=range min=" +
+                    min +
+                    " max=" +
+                    max +
+                    " step=" +
+                    step +
+                    " value=" +
+                    val +
+                    "></label>",
+                )
+                .join(""),
+            ),
+            panel(
+              "Estimated gross fees",
+              "Gross fees before discounts, refunds and costs.",
+              "<div id=money></div>",
+            ),
+          );
+      }
+      $("h1").textContent =
+        titles[page] + (src ? " · " + src.replaceAll("_", " ") : "");
+      $("#view").innerHTML = h;
+      if (page == 5) {
+        $("#resetAssumptions").onclick = () => go(5);
+        $("#base").onchange = () => {
+          $("#target").value = $("#base").selectedIndex ? 45 : 25;
+          calc();
+        };
+        for (let el of document.querySelectorAll("input")) el.oninput = calc;
+        function calc() {
+          let [count, wins] = $("#base").selectedIndex ? [N, W] : [n, w],
+            v = (id) => +$("#" + id).value;
+          $("#ad").max = Math.min(v("cost"), 500000);
+          for (let el of document.querySelectorAll("input"))
+            $("#o" + el.id).textContent = ["target", "share"].includes(el.id)
+              ? el.value + "%"
+              : "₹" + fmt(+el.value);
+          for (let el of document.querySelectorAll("input[type=range]"))
+            el.setAttribute("aria-valuetext", $("#o" + el.id).textContent);
+          let future = Math.round((count * v("target")) / 100),
+            delta = future - wins,
+            fee = v("fee"),
+            money = (x) => (x < 0 ? "−" : "") + "₹" + fmt(Math.abs(x));
+          $("#results").innerHTML = boxes([
+            ["Baseline admissions", fmt(wins)],
+            ["Target admissions", fmt(future)],
+            ["Change in admissions", fmt(delta)],
+            ["Gross fee change", money(delta * fee)],
+          ]);
+          $("#money").innerHTML =
+            bars([
+              ["Baseline", wins * fee, money(wins * fee)],
+              ["Scenario", future * fee, money(future * fee)],
+            ]) +
+            table(
+              ["Scenario metric", "Estimate"],
+              [
+                ["Cohort size", fmt(count)],
+                ["Baseline conversion", pct(wins, count)],
+                [
+                  "Cost per acquisition",
+                  future ? money(Math.round(v("cost") / future)) : "—",
+                ],
+                [
+                  "Ad return",
+                  v("ad")
+                    ? ((future * fee * v("share")) / 100 / v("ad")).toFixed(2) +
+                      "×"
+                    : "—",
+                ],
+              ],
+            ) +
+            note(
+              "Admissions rounded to whole people. Gross fees exclude refunds, discounts and costs. A dash indicates an undefined ratio.",
+            ) +
+            panel(
+              "Target range",
+              "Five percentage points either side, capped at 0% and 100%.",
+              table(
+                ["Target", "Admissions", "Gross fees"],
+                [
+                  ...new Set([
+                    Math.max(0, v("target") - 5),
+                    v("target"),
+                    Math.min(100, v("target") + 5),
+                  ]),
+                ].map((t) => [
+                  t + "%",
+                  Math.round((count * t) / 100),
+                  money(Math.round((count * t) / 100) * fee),
+                ]),
+              ),
+            );
+        }
+        calc();
+      }
+    }
+    go(0);
+  </script>
+</html>

@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.ipynb text eol=lf
+*.xlsx binary
+*.png binary
+*.pdf binary
+*.json text eol=lf
+*.html text eol=lf
+*.dax text eol=lf
